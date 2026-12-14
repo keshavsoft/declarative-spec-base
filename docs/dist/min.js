@@ -759,6 +759,63 @@ var e = {
 			}
 		]
 	},
+	formSimpleWithForm: {
+		tagName: "div",
+		attributes: {
+			class: "card shadow-sm border-0",
+			id: "form-simple-with-form-id"
+		},
+		children: [{
+			tagName: "div",
+			attributes: {
+				class: "card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center",
+				id: "form-simple-with-form-header-id"
+			},
+			children: [{
+				tagName: "h2",
+				textContent: "Data Entry Form",
+				attributes: {
+					class: "h5 fw-bold mb-0 text-dark",
+					id: "form-simple-with-form-title-id"
+				}
+			}]
+		}, {
+			tagName: "form",
+			attributes: { id: "form-simple-with-form-form-id" },
+			children: [{
+				tagName: "div",
+				attributes: {
+					class: "card-body p-4",
+					id: "form-simple-with-form-body-id",
+					"data-role": "form-body"
+				},
+				children: []
+			}, {
+				tagName: "div",
+				attributes: {
+					class: "card-footer bg-light px-4 py-3 d-flex justify-content-end gap-2",
+					id: "form-simple-with-form-footer-id"
+				},
+				children: [{
+					tagName: "button",
+					textContent: "Reset",
+					attributes: {
+						type: "reset",
+						class: "btn btn-outline-secondary",
+						id: "form-simple-with-form-reset-button-id"
+					}
+				}, {
+					tagName: "button",
+					textContent: "Submit",
+					attributes: {
+						type: "submit",
+						class: "btn btn-primary",
+						id: "form-simple-with-form-submit-button-id"
+					}
+				}]
+			}]
+		}]
+	},
 	searchToolbar: {
 		tagName: "div",
 		attributes: {
