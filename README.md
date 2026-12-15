@@ -61,6 +61,7 @@ npm run build:json
 
 ## Documentation & Interactive Galleries
 
+- **[Live Site](https://keshavsoft.github.io/declarative-spec-base/)** — Published project overview and interactive resources.
 - **[Docs Home](./docs/index.html)** — Overview, architecture, and resource links.
 - **[Monaco Spec Gallery](./docs/monaco/index.html)** — Choose between:
   - **[V1](./docs/monaco/v1/index.html)** — 4-per-row gallery across 6 standalone card styles (`style1.css`–`style6.css`).
