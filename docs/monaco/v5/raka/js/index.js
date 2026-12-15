@@ -8,8 +8,13 @@ const showMainKeys = (inDefinitions) => {
     const keys = Object.keys(definitions);
 
     window.ks.jsonRenderers.build.simple.render({
-        type: "selectOptionsOnly", raka: keys,
-        targetHtmlId: "mainKeySelect"
+        mainKey: "select",
+        subKey: "optionsOnly",
+        data: keys,
+        columns: keys,
+        targetHtmlId: "mainKeySelect",
+        appendPosition: "replace",
+        showLog: false
     });
 };
 
@@ -21,12 +26,8 @@ const start = async () => {
 
         addListeners(specBase, editorInstances);
     } catch (error) {
-        const statusElement = document.getElementById('status');
-        if (statusElement) {
-            statusElement.textContent = `Unable to initialize Monaco: ${error.message}`;
-        }
         console.error(error);
     };
 };
 
-start();
+start().then();

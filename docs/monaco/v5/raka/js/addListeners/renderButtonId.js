@@ -1,19 +1,50 @@
 const startFunc = (editorInstances) => {
-    const showSpecButton = document.getElementById("renderButtonId");
+    const renderButton = document.getElementById("renderButtonId");
 
-    showSpecButton.addEventListener("click", () => {
-        const editorJson = editorInstances.selectedSpecEditor.getValue();
-
+    renderButton.addEventListener("click", () => {
         const channel = new BroadcastChannel("raka-poka");
+        const transferId = crypto.randomUUID();
+        let json;
+        let timeoutId;
 
-        channel.postMessage({
-            type: "render",
-            json: JSON.parse(editorJson)
-        });
+        const onPokaMessage = ({ data }) => {
+            if (data?.type !== "poka-ready" || data.transferId !== transferId) return;
 
-        const pokaUrl = new URL("../poka/", window.location.href);
-        window.open(pokaUrl.href, "_blank");
-        console.log("editorJson : ", editorJson);
+            channel.postMessage({
+                type: "render",
+                transferId,
+                json
+            });
+
+            cleanup();
+        };
+
+        const cleanup = () => {
+            window.clearTimeout(timeoutId);
+            channel.removeEventListener("message", onPokaMessage);
+            channel.close();
+        };
+
+        try {
+            json = JSON.parse(editorInstances.selectedSpecEditor.getValue());
+            const pokaUrl = new URL("../poka/", window.location.href);
+            pokaUrl.searchParams.set("transferId", transferId);
+
+            channel.addEventListener("message", onPokaMessage);
+            timeoutId = window.setTimeout(() => {
+                cleanup();
+                console.error("Poka did not become ready in time.");
+            }, 15000);
+
+            const pokaWindow = window.open(pokaUrl.href, "_blank");
+            if (!pokaWindow) {
+                cleanup();
+                console.error("The browser blocked the Poka tab.");
+            }
+        } catch (error) {
+            cleanup();
+            console.error("Unable to send JSON to Poka:", error);
+        }
     });
 };
 
