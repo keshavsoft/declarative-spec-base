@@ -1,5 +1,8 @@
 # declarative-spec-base
 
+[![npm version](https://img.shields.io/npm/v/declarative-spec-base.svg)](https://www.npmjs.com/package/declarative-spec-base)
+[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://keshavsoft.github.io/declarative-spec-base/)
+
 > **Zero-dependency declarative UI component blueprints (`{ tagName, attributes, children }`) and assembly contracts for JSON-to-DOM compilers.**
 
 Instead of hardcoding UI markup inside JavaScript renderers, `declarative-spec-base` separates **structure from execution**: every table, form field, card, accordion, list, menu, and Bootstrap navigation header is stored as pure JSON in `spec.json` and consumed by downstream transformers and renderers.
@@ -35,6 +38,11 @@ src/v2/spec.json (92 component blueprints)
 
 ## Usage
 
+### Install
+```bash
+npm install declarative-spec-base
+```
+
 ### ES Module
 ```js
 import spec, { meta } from "declarative-spec-base";
@@ -61,7 +69,8 @@ npm run build:json
 
 ## Documentation & Interactive Galleries
 
-- **[Live Site](https://keshavsoft.github.io/declarative-spec-base/)** — Published project overview and interactive resources.
+- **[GitHub Pages (Live Site)](https://keshavsoft.github.io/declarative-spec-base/)** — Published project overview and interactive resources.
+- **[npm Package](https://www.npmjs.com/package/declarative-spec-base)** — Published `declarative-spec-base` package on npm.
 - **[Docs Home](./docs/index.html)** — Overview, architecture, and resource links.
 - **[Monaco Spec Gallery](./docs/monaco/index.html)** — Choose between:
   - **[V1](./docs/monaco/v1/index.html)** — 4-per-row gallery across 6 standalone card styles (`style1.css`–`style6.css`).

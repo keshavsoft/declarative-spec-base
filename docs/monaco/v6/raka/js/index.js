@@ -1,6 +1,6 @@
 import editors from './editors/index.js';
 import addListeners from './addListeners/index.js';
-import specBase from 'https://keshavsoft.github.io/declarative-spec-base/json/v3/spec.json' with {type: 'json'};
+import specBase from 'https://keshavsoft.github.io/declarative-spec-base/json/v4/spec.json' with {type: 'json'};
 
 const showMainKeys = (inDefinitions) => {
     const definitions = JSON.parse(inDefinitions);
