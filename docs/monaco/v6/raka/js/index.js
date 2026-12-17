@@ -18,6 +18,18 @@ const showMainKeys = (inDefinitions) => {
     });
 };
 
+const applyMainKeyFromUrl = (inSpecBase) => {
+    const mainKey = new URLSearchParams(window.location.search).get("mainKey")?.trim();
+    if (!mainKey || !Object.hasOwn(inSpecBase, mainKey)) return;
+
+    const mainKeySelect = document.getElementById("mainKeySelect");
+    const showSpecButton = document.getElementById("showSubKeysButtonId");
+    if (!mainKeySelect || !showSpecButton) return;
+
+    mainKeySelect.value = mainKey;
+    showSpecButton.click();
+};
+
 const start = async () => {
     try {
         const editorInstances = await editors(specBase);
@@ -25,6 +37,8 @@ const start = async () => {
         showMainKeys(editorInstances?.definitions?.value);
 
         addListeners(specBase, editorInstances);
+
+        applyMainKeyFromUrl(specBase);
     } catch (error) {
         console.error(error);
     };
