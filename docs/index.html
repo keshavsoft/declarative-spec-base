@@ -4,152 +4,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>declarative-spec-base · Docs</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background: #f5f7fb;
-            color: #0f172a;
-        }
-
-        .hero-card {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%);
-            color: #ffffff;
-            border-radius: 1rem;
-        }
-
-        .story-step {
-            border-left: 3px solid #2563eb;
-            padding-left: 0.9rem;
-        }
-
-        .nav-card {
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .nav-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-        }
-    </style>
+    <meta name="description"
+        content="declarative-spec-base gives 92 different reusable JSON structures for generating UI components.">
+    <title>declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css?v=4.2">
 </head>
 
 <body>
-    <main class="container py-5">
-        <section class="hero-card p-4 p-md-5 mb-4 shadow-sm">
-            <div class="text-uppercase small fw-bold text-info mb-2">KeshavSoft · Zero-Dependency Blueprints</div>
-            <h1 class="display-6 fw-bold mb-2">declarative-spec-base</h1>
-            <p class="mb-4 text-light opacity-75" style="max-width: 720px;">
-                A single catalog of <strong>92 declarative JSON UI blueprints</strong>
-                (<code>{ tagName, attributes, children }</code>)
-                for tables, forms, native inputs, cards, accordions, lists, menus, and headers—kept independent from any
-                DOM renderer.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-primary fw-semibold" href="./monaco/v2/">Open Monaco Gallery V2 (12 Styles) →</a>
-                <a class="btn btn-outline-light fw-semibold" href="./monaco/">All Monaco Versions</a>
-                <a class="btn btn-outline-info fw-semibold" href="./json/v2/spec.json">View v2/spec.json</a>
-                <a class="btn btn-outline-light fw-semibold" href="./study/">Study</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a class="current" href="./index.html" aria-current="page">Home</a>
+                <a href="./pages/story.html">Story</a>
+                <a href="./pages/json-types.html">JSON Types</a>
+                <a href="./pages/ui-usages.html">UI Usages</a>
+                <a href="./pages/examples.html">Examples</a>
+                <a href="./pages/package-usage.html">Package</a>
+                <a href="./pages/monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank"
+                    rel="noopener noreferrer" aria-label="GitHub repository">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank"
+                    rel="noopener noreferrer" aria-label="npm package">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z" />
+                    </svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
 
+    <main class="page-main">
+        <section class="hero">
+            <div>
+                <p class="plain-kicker">declarative-spec-base</p>
+                <div class="story-passage">
+                    <p>
+                        declarative-spec-base provides 92 reusable JSON structures inside spec.json. Each key
+                        gives you a ready-made JSON definition for a specific UI element or container—such as a table
+                        shell (tableSimple), table row (buildBodyTr), form layout (formBase), native input field
+                        (buildFormFieldNative_*), card (cardSimple), accordion, list, menu, or Bootstrap header.
+                    </p>
+                    <p>
+                        Every structure describes the element's tagName, attributes, and children as pure JSON data,
+                        giving you clean, consistent base blueprints to inspect, import, or generate UI specifications
+                        from without writing repetitive HTML markup. <a class="more-link" href="./pages/story.html">More
+                            →</a>
+                    </p>
+                </div>
             </div>
-        </section>
 
-        <section class="row g-3 mb-4">
-            <div class="col-md-4">
-                <div class="card card-body h-100 border-0 shadow-sm">
-                    <div class="story-step">
-                        <div class="small text-secondary fw-semibold">1. Pure Source Contracts</div>
-                        <h2 class="h6 fw-bold mt-1">src/v2/spec.json</h2>
-                        <p class="small text-secondary mb-0">
-                            92 declarative UI definitions plus <code>meta</code> (<code>1.8.1</code>), evolving from
-                            <code>src/v1/</code> (93 keys).
-                        </p>
+            <aside class="flow-panel" aria-label="What declarative-spec-base gives you">
+                <div class="flow-panel-head">
+                    <span class="flow-panel-title">JSON Structures Provided (92)</span>
+                    <a class="panel-top-link" href="./pages/json-types.html">Explore 92 JSON Types →</a>
+                </div>
+                <div class="flow-steps-grid">
+                    <div class="flow-step">
+                        <strong>Tables &amp; Search (34)</strong>
+                        <span>tableSimple, tableWithSearch, buildHeader, buildBodyTr, buildBodyCell</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Forms &amp; Native Inputs (37)</strong>
+                        <span>formBase, buildSelect, buildDataList, 22 buildFormFieldNative_*</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Cards &amp; Accordions (10)</strong>
+                        <span>cardSimple, cardWithHeader, cardImageTop, accordionSimple</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Lists, Menus &amp; Headers (11)</strong>
+                        <span>listSimple, listGroup, menuCardsBase, bootstrapHeader</span>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card card-body h-100 border-0 shadow-sm">
-                    <div class="story-step">
-                        <div class="small text-secondary fw-semibold">2. Published Outputs</div>
-                        <h2 class="h6 fw-bold mt-1">docs/dist &amp; docs/json</h2>
-                        <p class="small text-secondary mb-0">
-                            <code>npm run build</code> exposes browser bundles registering
-                            <code>window.ks.declarative.spec.base</code> and syncs raw JSON.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card card-body h-100 border-0 shadow-sm">
-                    <div class="story-step">
-                        <div class="small text-secondary fw-semibold">3. Visual Spec Explorer</div>
-                        <h2 class="h6 fw-bold mt-1">docs/monaco/</h2>
-                        <p class="small text-secondary mb-0">
-                            Inspect all 92 specs 4-per-row in Monaco Editor with instant search, 1-click JSON copy, and
-                            12 standalone card styles.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="mb-4">
-            <h2 class="h5 fw-bold mb-3">Explore Resources</h2>
-            <div class="row g-3">
-                <div class="col-md-6 col-lg-3">
-                    <a class="card card-body text-decoration-none nav-card border-primary h-100" href="./monaco/v2/">
-                        <span class="badge text-bg-primary align-self-start mb-2">Latest UI</span>
-                        <strong class="h5 text-dark">Monaco Gallery V2</strong>
-                        <span class="small text-secondary">All 92 specs 4-per-row across 12 standalone styles
-                            (style1–style12).</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <a class="card card-body text-decoration-none nav-card h-100" href="./monaco/v1/">
-                        <span class="badge text-bg-secondary align-self-start mb-2">Previous UI</span>
-                        <strong class="h5 text-dark">Monaco Gallery V1</strong>
-                        <span class="small text-secondary">Initial 6-style Monaco grid (Flush, Padded, Elevated, Dark
-                            IDE, Ribbon, Inset).</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <a class="card card-body text-decoration-none nav-card h-100" href="./json/v2/spec.json">
-                        <span class="badge text-bg-light border text-dark align-self-start mb-2">JSON Contract</span>
-                        <strong class="h5 text-dark">json/v2/spec.json</strong>
-                        <span class="small text-secondary">Raw synced JSON source powering the gallery and downstream
-                            compilers.</span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <a class="card card-body text-decoration-none nav-card h-100" href="./dist/v2/min.js">
-                        <span class="badge text-bg-light border text-dark align-self-start mb-2">Browser Bundle</span>
-                        <strong class="h5 text-dark">dist/v2/min.js</strong>
-                        <span class="small text-secondary">Minified script registering
-                            <code>ks.declarative.spec.base</code> globally.</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="card card-body border-0 shadow-sm">
-            <h2 class="h6 fw-bold mb-2">Blueprint Categories (92 Total in V2)</h2>
-            <div class="row g-2 small text-secondary">
-                <div class="col-md-3"><strong>Tables &amp; Search:</strong> <code>tableSimple</code>,
-                    <code>tableWithSearch</code>, <code>buildHeader</code>, <code>buildBodyTr</code>,
-                    <code>buildFooter</code>
-                </div>
-                <div class="col-md-3"><strong>Forms &amp; Inputs:</strong> <code>formBase</code>,
-                    <code>buildFormField</code>, <code>buildSelect</code>, 22 <code>buildFormFieldNative_*</code>
-                </div>
-                <div class="col-md-3"><strong>Cards &amp; Accordions:</strong> <code>cardSimple</code>,
-                    <code>cardWithHeader</code>, <code>accordionSimple</code>, <code>accordionFlush</code>
-                </div>
-                <div class="col-md-3"><strong>Lists, Menus &amp; Nav:</strong> <code>listSimple</code>,
-                    <code>listGroup</code>, <code>menuCardsBase</code>, <code>bootstrapHeader</code>
-                </div>
-            </div>
+            </aside>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study V4</span>
+            <div class="footer-links">
+                <a href="./pages/story.html">Story</a>
+                <a href="./pages/json-types.html">JSON Types</a>
+                <a href="./pages/ui-usages.html">UI Usages</a>
+                <a href="./pages/examples.html">Examples</a>
+                <a href="./pages/package-usage.html">Package</a>
+                <a href="./pages/monaco.html">Monaco</a>
+                <a href="../index.html">Study Versions</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./index.js"></script>
 </body>
 
 </html>
